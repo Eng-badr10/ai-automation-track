@@ -1,3 +1,5 @@
+![AI Automation — BADR](assets/banner.svg)
+
 # AI Automation Track
 
 Daily n8n workflows I build while learning AI automation. Every workflow lives in its own folder with the problem it solves, the solution, and a short demo, so each one can be read on its own.
