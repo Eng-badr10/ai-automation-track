@@ -2,29 +2,30 @@
 
 Daily n8n workflows I build while learning AI automation. Every workflow lives in its own folder with the problem it solves, the solution, and a short demo, so each one can be read on its own.
 
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the 8-week project-based plan.
+
 ## Workflow index
 
-One row per workflow, filled in as I go. The first row is an example of the format, not a real workflow; replace it.
-
-| Week | Workflow | Problem it solves | Demo |
+| Week | Workflow | Problem it solves | Status |
 | --- | --- | --- | --- |
-| Week 01 | *Example* — Gmail attachment to Drive | Attachments arrive by email and get lost; this saves each PDF attachment to a Drive folder automatically | *Example link* |
-|  |  |  |  |
-|  |  |  |  |
+| Week 01 | [Client Intake System](week-01/client-intake/README.md) | Client requests arrive incomplete or get lost; this validates each request, saves valid ones to Google Sheets, and sends a Gmail notification | In progress |
 
 ## Folder layout
 
 Each workflow gets its own folder inside its week:
 
     week-01/
-      my-workflow/
+      client-intake/
         workflow.json
         README.md
 
 - `workflow.json` is the workflow exported from n8n.
 - `README.md` is the write-up for that workflow: problem, solution, how it works, demo link, what I learned, and the errors I hit.
+- New project write-ups start from [templates/project-readme.md](templates/project-readme.md).
 
-See [week-01/README.md](week-01/README.md) for the template.
+See [week-01/README.md](week-01/README.md) for the Week 01 template.
 
 ## Credentials and private data
 
