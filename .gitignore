@@ -1,0 +1,24 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Credentials, keys and secrets
+credentials/
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# n8n local data
+.n8n/
+n8n_data/
+*.sqlite
+*.sqlite3
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
