@@ -13,6 +13,7 @@ See [ROADMAP.md](ROADMAP.md) for the 8-week project-based plan.
 | Week | Workflow | Problem it solves | Status |
 | --- | --- | --- | --- |
 | Week 01 | [Client Intake System](week-01/client-intake/README.md) | Client requests arrive incomplete or get lost; this validates each request, saves valid ones to Google Sheets, and sends a Gmail notification | In progress |
+| Week 01 | [Telegram AI Agent with Gmail Tool](week-01/telegram-ai-agent/README.md) | Sending email means switching apps; this Telegram AI agent chats in Arabic, remembers context, and sends Gmail messages on request | Working prototype |
 
 ## Folder layout
 
