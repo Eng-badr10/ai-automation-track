@@ -11,8 +11,8 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -1168,
-        -192
+        -1456,
+        -240
       ],
       "id": "515c062d-d0c6-49d5-9e06-1adf97520101",
       "name": "Telegram chat",
@@ -33,8 +33,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -352,
-        -160
+        -384,
+        -176
       ],
       "id": "d8dd0c65-b52a-4367-b6ce-2b851b16ee7d",
       "name": "Simple Memory"
@@ -71,8 +71,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        -480,
-        -144
+        -512,
+        -176
       ],
       "id": "a9a822a9-140a-4f98-951f-fd1f8f7359d9",
       "name": "DeepSeek",
@@ -111,44 +111,10 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "478f6dc6-21e7-4974-988e-9e72a827d734",
-              "leftValue": 0,
-              "rightValue": "={{ $json.message.chat.id }}",
-              "operator": {
-                "type": "number",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": "",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        -736,
-        -208
-      ],
-      "id": "ab9dce70-9ebb-4dc4-9834-c6cc39766a55",
-      "name": "If"
-    },
-    {
-      "parameters": {
         "promptType": "define",
         "text": "={{ $json.message.text }}",
         "options": {
-          "systemMessage": "You are an intelligent and understanding assistant, tactful and precise in your answers. You will do anything that is asked of you, provided that it is ethical.I linked you to a tool (google sheets) that wants you to record anything on it, and when it requires you to record anything on it, do this immediately and send a message in the chat saying that the recording has been completed.\nSave the text in Google Sheet, clean of extra spaces"
+          "systemMessage": "You are an intelligent and understanding assistant, tactful and precise in your answers. You will do anything that is asked of you, provided that it is ethical.I linked you to a tool (google sheets) that wants you to record anything on it, and when it requires you to record anything on it, do this immediately and send a message in the chat saying that the recording has been completed.\nSave the text in Google Sheet, clean of extra spaces.When you are asked to display the recorded tasks, please present them organized and organized based on Google Sheet.\nBefore saving any new task with the save tool, always call list_tasks first and compare the new task text with existing rows whose status is \"new\", ignoring extra spaces and letter case. If the same task already exists, do NOT save it again. Reply exactly: \"المهمة دي مسجلة عندك أصلًا، مسجلتهاش تاني.\" Only save when there is no matching existing task."
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -172,7 +138,7 @@
         -320,
         272
       ],
-      "id": "46245055-9980-41f5-a505-ec2819e90f5e",
+      "id": "0-9980-41f5-a505-ec2819e90f5e",
       "name": "Simple Memory1"
     },
     {
@@ -255,8 +221,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -944,
-        -192
+        -1200,
+        -224
       ],
       "id": "2407833b-1f7c-416c-98af-8635b87738b4",
       "name": "Clean Data"
@@ -350,11 +316,137 @@
       "type": "n8n-nodes-base.googleSheetsTool",
       "typeVersion": 4.7,
       "position": [
-        -176,
-        -144
+        -256,
+        -112
       ],
       "id": "59d38149-49cd-4a6c-aaf4-be4ecf932612",
       "name": "Tasks",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram chat').item.json.message.chat.id }}",
+        "text": "=The message is empty. Please send me a clear request.\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -768,
+        -32
+      ],
+      "id": "acbeaa66-6884-4a82-87a7-1bf0164677b8",
+      "name": "Send Error Message",
+      "webhookId": "d0362240-e325-489d-add6-c5eccd2d64e0",
+      "alwaysOutputData": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "25e21399-cedd-494f-84a9-28077912ea59",
+              "leftValue": "={{ $json['Text Clean '] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -976,
+        -192
+      ],
+      "id": "356e46f4-bd7b-4578-81a6-730b7f31c53d",
+      "name": "Vaild Message"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "478f6dc6-21e7-4974-988e-9e72a827d734",
+              "leftValue": 0,
+              "rightValue": "={{ $json.message.chat.id }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -736,
+        -208
+      ],
+      "id": "ab9dce70-9ebb-4dc4-9834-c6cc39766a55",
+      "name": "Chocie Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1VcwQGqDdD58CSqmce35o8Jevxa0DNStSVyqiTqhL1M8",
+          "mode": "list",
+          "cachedResultName": "Badr_Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VcwQGqDdD58CSqmce35o8Jevxa0DNStSVyqiTqhL1M8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VcwQGqDdD58CSqmce35o8Jevxa0DNStSVyqiTqhL1M8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        -128
+      ],
+      "id": "8d54e791-ad56-4520-83b9-e1a1b02ce31e",
+      "name": "Get Tasks",
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
@@ -408,24 +500,6 @@
         ]
       ]
     },
-    "If": {
-      "main": [
-        [
-          {
-            "node": "Owner Agent",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Guest Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Owner Agent": {
       "main": [
         [
@@ -474,7 +548,7 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "Vaild Message",
             "type": "main",
             "index": 0
           }
@@ -491,16 +565,66 @@
           }
         ]
       ]
+    },
+    "Vaild Message": {
+      "main": [
+        [
+          {
+            "node": "Chocie Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chocie Agent": {
+      "main": [
+        [
+          {
+            "node": "Owner Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guest Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tasks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Owner Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "529HrkexetTlueTL",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "62943f1b75e95d6430a9d0fefcacf3aaf629512894ac4c5ec94983f1efdfc5aa"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
   "tags": []

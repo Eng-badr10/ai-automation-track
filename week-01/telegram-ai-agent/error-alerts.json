@@ -1,0 +1,63 @@
+{
+  "name": "Error Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -80
+      ],
+      "id": "1d6d92a2-01a1-4891-9dfd-f9551d2baf7c",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "0",
+        "text": "🚨 حصل عطل في: {{ $json.workflow.name }} السبب: {{ $json.execution.error.message }} العقدة اللي وقعت: {{ $json.execution.error.node.name }} راجع التنفيذ: {{ $json.execution.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        -80
+      ],
+      "id": "ce4cfcd2-e5aa-4341-a9ea-b9148ed27796",
+      "name": "Send a text message",
+      "webhookId": "ff9ccdd0-d4c4-45be-9aaf-c03292d47215",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Your credential"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
