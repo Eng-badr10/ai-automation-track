@@ -5,7 +5,7 @@ A practical, project-based track. Each week ships a working workflow, a short wr
 | Week | Focus | Main project | Status |
 | --- | --- | --- | --- |
 | 01 | n8n fundamentals: triggers, JSON, expressions, validation | Telegram AI Agent with Gmail tool and owner/guest access | Working prototype |
-| 02 | APIs and integrations | API-powered automation | Planned |
+| 02 | APIs and integrations | Lead Scoring API (webhook intake, validation, AI scoring) | In progress (Day 1) |
 | 03 | AI inside workflows | AI classification / summarization workflow | Planned |
 | 04 | RAG and data | Document Q&A workflow | Planned |
 | 05 | Agents and tools | Tool-using AI agent | Planned |

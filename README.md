@@ -13,6 +13,7 @@ See [ROADMAP.md](ROADMAP.md) for the 8-week project-based plan.
 | Week | Workflow | Problem it solves | Status |
 | --- | --- | --- | --- |
 | Week 01 | [Telegram AI Agent with Gmail Tool](week-01/telegram-ai-agent/README.md) | Sending email means switching apps; this Telegram AI agent chats in Arabic, remembers context, and sends Gmail messages on request, with owner/guest access control | Working prototype |
+| Week 02 | [Lead Scoring API](week-02/lead-scoring-api/README.md) | Leads from forms get lost; this webhook receives, cleans and validates a lead and replies with JSON, with AI scoring and saving coming next | In progress (Day 1) |
 
 ## Folder layout
 

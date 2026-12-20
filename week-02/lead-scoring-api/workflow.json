@@ -1,0 +1,194 @@
+{
+  "name": "Lead_Score_API",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Lead-Score-API",
+        "responseMode": "responseNode",
+        "options": {
+          "ignoreBots": false
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -688,
+        0
+      ],
+      "id": "553f1f5c-2310-4f54-abd7-a690aea840ac",
+      "name": "Webhook",
+      "webhookId": "408ed2f2-ab93-48fc-a1fa-4bc1ee580832"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "fb368f8f-f4d4-4355-a53d-b3dea008c5b1",
+              "leftValue": "={{ $json.Clean_Name }}\n",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2e660c65-b185-4461-bc03-74a0d917be85",
+              "leftValue": "={{ $json.Clean_Email }}",
+              "rightValue": "=@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "34cbfcd6-469d-4223-9617-4302e868ae06",
+              "leftValue": "={{ $json.Clean_Message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "6ddb2f7b-2425-4811-b788-eb9d4c4351f5",
+      "name": "Valid Lead"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, message: 'Lead received', name: $json.Clean_Name, email: $json.Clean_Email }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        -48
+      ],
+      "id": "c2c489ac-d531-4bad-bbbd-737da2cf7835",
+      "name": "Succesful order"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: 'Missing or invalid name, email, or message' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        144
+      ],
+      "id": "5965d054-ceb1-49da-a37e-4121060db1e8",
+      "name": "UnSuccesful order"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c392e5a8-e67a-4895-8636-718c67702251",
+              "name": "Clean_Name",
+              "value": "={{ ($json.body.name || '').trim().replace(/\\s+/g, ' ') }}",
+              "type": "string"
+            },
+            {
+              "id": "294bc280-46ab-4486-8437-cccdc3711fe2",
+              "name": "Clean_Email",
+              "value": "={{ ($json.body.email || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "97526d32-f9c2-4fb3-aa76-4716c24f80ed",
+              "name": "Clean_Message",
+              "value": "={{ ($json.body.message || '').trim().replace(/\\s+/g, ' ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -464,
+        0
+      ],
+      "id": "2f946eee-3076-440c-8518-a9ad79f71377",
+      "name": "Clean Data"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Clean Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Lead": {
+      "main": [
+        [
+          {
+            "node": "Succesful order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UnSuccesful order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Data": {
+      "main": [
+        [
+          {
+            "node": "Valid Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
