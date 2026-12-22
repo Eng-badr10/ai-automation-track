@@ -1,0 +1,168 @@
+{
+  "name": "Week2 Day2 HTTP Test",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Project dummyjson",
+        "height": 80,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -624,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "91015fcb-5da6-4132-bb55-747b081c7475",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Lead_Name }}\n{{ $json.Lead_Email }}\n{{ $json.Company }}\n{{ $json.City }}\n{{ $json.Phone }}",
+        "options": {
+          "systemMessage": "المعلومات القادمه ليك نظمها واعرضها بطريقه مبسطه سهله القراءه "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -240,
+        208
+      ],
+      "id": "98365b53-eba4-450d-ab13-021460828e91",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "url": "https://dummyjson.com/users/1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -720,
+        176
+      ],
+      "id": "b99e4871-bbf6-44bf-a556-e95f63e4406c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9571098c-c866-4aad-ad7b-8c78a04f8e14",
+              "name": "Lead_Name",
+              "value": "={{ ($json.firstName + ' ' + $json.lastName).trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ec7df613-37e7-4244-aaf0-efb89b14ee4a",
+              "name": "Lead_Email",
+              "value": "={{ String($json.email ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "d09df012-7199-41d0-b894-68f9cea8312a",
+              "name": "Company",
+              "value": "={{ $json.company?.name ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "65af7782-f490-4daf-9b51-8cd6705b0e20",
+              "name": "City",
+              "value": "={{ $json.address?.city ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f14eab17-1288-47d1-a9ab-645a681264de",
+              "name": "Phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -480,
+        176
+      ],
+      "id": "9a55a880-344a-40e9-9462-edb605cb5427",
+      "name": "Clean_Data"
+    },
+    {
+      "parameters": {
+        "model": "deepseek/deepseek-chat",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        416
+      ],
+      "id": "716771f5-4624-412c-96bc-663da8bf216c",
+      "name": "DeppSeek",
+      "credentials": {
+        "openRouterApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Your OpenRouter credential"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Clean_Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean_Data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeppSeek": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
