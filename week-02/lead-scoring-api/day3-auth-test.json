@@ -1,0 +1,119 @@
+{
+  "name": "Week2 Day3 Auth Test",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://www.meteosource.com/api/v1/free/point?place_id=Cairo&sections=current%2Chourly&language=en&units=metric",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "8c3b3f5d-783a-4046-ba51-9c2a3a1a3dfc",
+      "name": "WeatherMap",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "WeatherDataCredential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a0dbfc5-16d6-4f0d-8500-f60bc189c803",
+              "name": "City",
+              "value": "={{ $json.timezone }}",
+              "type": "string"
+            },
+            {
+              "id": "98204dec-45a2-40b8-b40a-372a0a05c90d",
+              "name": "Temperture",
+              "value": "={{ $json.current.temperature }}",
+              "type": "number"
+            },
+            {
+              "id": "9a99a4a1-ce5e-4238-a7db-4a15c3ce1fff",
+              "name": "Description",
+              "value": "={{ $json.current.icon }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "93b80b0a-2adc-4e01-80ba-c1a711dbb087",
+      "name": "Organization Data"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "Weather",
+        "emailType": "text",
+        "message": "=This email is about the weather :\nCity : {{ $json.City }} ,\nTemp :{{ $json.Temperture }} ,\nDescription :{{ $json.Description }} .\n\nSource is : MeteoSource \n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0abd7713-335e-4ccf-81b1-75e685d07464",
+      "name": "Email about the weather",
+      "webhookId": "cc058d92-865c-4388-abbd-407314d8a0c0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Organization Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organization Data": {
+      "main": [
+        [
+          {
+            "node": "Email about the weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

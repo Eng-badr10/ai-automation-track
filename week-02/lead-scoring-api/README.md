@@ -86,6 +86,18 @@ The Day 2 workflow is in `day2-http-test.json`. Import it, connect your own Open
 - **Status codes are a shared standard:** 200 success, 400 bad request, 404 not found. You choose the right one; you do not invent numbers.
 
 
+## Day 3: Authentication with an API key credential
+
+File: `day3-auth-test.json`
+
+Flow: `WeatherMap (HTTP Request) -> Organization Data (Edit Fields) -> Email about the weather (Gmail)`
+
+- The weather service is MeteoSource. Its API key is sent as a query parameter named `key`, so the HTTP Request node uses Generic Credential Type -> Query Auth. The key lives only in the n8n credential; the exported workflow contains just a credential reference, never the key value.
+- A first run failed with `Forbidden` because the credential parameter was named `Key` with a capital K. Parameter names are case-sensitive; renaming it to `key` fixed the request.
+- `Organization Data` extracts three clean fields from the response: `City` (from `timezone`), `Temperture` (from `current.temperature`), and `Description` (from `current.icon`).
+- The Gmail node emails those three fields. Each run sends a fresh request, so running it tomorrow returns tomorrow's current weather. Adding a Schedule Trigger in front of `WeatherMap` turns it into a daily weather email.
+- Security acceptance test passed: the exported JSON was searched and the API key does not appear in it. The recipient address and credential IDs in the public file are placeholders.
+
 ## Next
 
-Day 3: authentication with an API key stored as a credential (OpenWeatherMap), never exposed in the URL or the export. Then AI lead scoring, Sheets saving with duplicate prevention, and alerts.
+Day 4: AI lead scoring (HOT / WARM / COLD with a reason). Then Sheets saving with duplicate prevention, and alerts.
